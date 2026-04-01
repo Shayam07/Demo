@@ -1,0 +1,25 @@
+
+
+echo "---- File Management Script ----"
+
+# Create directory
+mkdir -p MyFiles
+echo "Directory 'MyFiles' created."
+
+# Create sample files
+touch file1.txt file2.txt file3.log
+echo "Sample files created."
+
+# Move .txt files to MyFiles folder
+mv *.txt MyFiles/
+echo ".txt files moved to MyFiles folder."
+
+# Rename a file
+mv file3.log renamed_file.log
+echo "file3.log renamed to renamed_file.log."
+
+# Delete a file
+rm renamed_file.log
+echo "renamed_file.log deleted."
+
+echo "---- Task Completed ----"

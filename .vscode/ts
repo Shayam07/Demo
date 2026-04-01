@@ -1,0 +1,73 @@
+interface BankOperations {
+    deposit(amount: number): void;
+    withdraw(amount: number): void;
+}
+
+// Abstract Class
+abstract class Account implements BankOperations {
+    private balance: number;
+    protected owner: string;
+
+    constructor(owner: string, balance: number) {
+        this.owner = owner;
+        this.balance = balance;
+    }
+
+    // Encapsulation
+    getBalance(): number {
+        return this.balance;
+    }
+
+    protected updateBalance(amount: number): void {
+        this.balance += amount;
+    }
+
+    // Abstract method (Abstraction)
+    abstract accountType(): void;
+
+    deposit(amount: number): void {
+        this.updateBalance(amount);
+        console.log(`${amount} deposited. Balance: ${this.getBalance()}`);
+    }
+
+    withdraw(amount: number): void {
+        if (amount > this.balance) {
+            console.log("Insufficient balance");
+        } else {
+            this.updateBalance(-amount);
+            console.log(`${amount} withdrawn. Balance: ${this.getBalance()}`);
+        }
+    }
+}
+
+// Savings Account
+class SavingsAccount extends Account {
+    accountType(): void {
+        console.log(`Savings Account Holder: ${this.owner}`);
+    }
+}
+
+// Current Account (Polymorphism)
+class CurrentAccount extends Account {
+    accountType(): void {
+        console.log(`Current Account Holder: ${this.owner}`);
+    }
+
+    // Overriding withdraw (Polymorphism)
+    withdraw(amount: number): void {
+        this.updateBalance(-amount);
+        console.log(`Overdraft allowed. Withdrawn: ${amount}, Balance: ${this.getBalance()}`);
+    }
+}
+
+// Objects
+let acc1 = new SavingsAccount("Shayam", 1000);
+acc1.accountType();
+acc1.deposit(500);
+acc1.withdraw(300);
+
+console.log("------------------");
+
+let acc2 = new CurrentAccount("Ravi", 500);
+acc2.accountType();
+acc2.withdraw(1000);

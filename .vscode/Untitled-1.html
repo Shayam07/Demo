@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Form Validation</title>
+
+<style>
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    margin: 0;
+    padding: 0;
+    color: white;
+}
+
+.container {
+    width: 350px;
+    margin: 80px auto;
+    padding: 25px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0px 8px 25px rgba(0,0,0,0.4);
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+button {
+    padding: 10px;
+    margin-top: 10px;
+    width: 100%;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(to right, #00c6ff, #0072ff);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: linear-gradient(to right, #0072ff, #00c6ff);
+}
+
+.error {
+    color: #ff6b6b;
+    font-size: 14px;
+}
+
+#output {
+    margin-top: 15px;
+    background: rgba(255,255,255,0.2);
+    padding: 10px;
+    border-radius: 8px;
+}
+</style>
+
+<script>
+function validateForm() {
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let phone = document.getElementById("phone").value;
+
+    let emailError = document.getElementById("emailError");
+    let passError = document.getElementById("passError");
+    let phoneError = document.getElementById("phoneError");
+
+    emailError.innerHTML = "";
+    passError.innerHTML = "";
+    phoneError.innerHTML = "";
+
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+
+    if (!email.match(emailPattern)) {
+        emailError.innerHTML = "Invalid Email";
+        return false;
+    }
+
+    if (password.length < 6) {
+        passError.innerHTML = "Password must be at least 6 characters";
+        return false;
+    }
+
+    if (isNaN(phone) || phone.length != 10) {
+        phoneError.innerHTML = "Invalid Phone Number";
+        return false;
+    }
+
+    alert("Validation Successful!");
+    return true;
+}
+
+function showData() {
+    if (!validateForm()) return;
+
+    let email = document.getElementById("email").value;
+    let password = document.getElementById("password").value;
+    let phone = document.getElementById("phone").value;
+
+    document.getElementById("output").innerHTML =
+        "<b>Email:</b> " + email + "<br>" +
+        "<b>Password:</b> " + password + "<br>" +
+        "<b>Phone:</b> " + phone;
+}
+
+function clearForm() {
+    document.getElementById("email").value = "";
+    document.getElementById("password").value = "";
+    document.getElementById("phone").value = "";
+
+    document.getElementById("output").innerHTML = "";
+    document.getElementById("emailError").innerHTML = "";
+    document.getElementById("passError").innerHTML = "";
+    document.getElementById("phoneError").innerHTML = "";
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Form Validation</h2>
+
+    Email:
+    <input type="text" id="email">
+    <div id="emailError" class="error"></div>
+
+    Password:
+    <input type="password" id="password">
+    <div id="passError" class="error"></div>
+
+    Phone:
+    <input type="text" id="phone">
+    <div id="phoneError" class="error"></div>
+
+    <button onclick="validateForm()">Validate</button>
+    <button onclick="showData()">Show Data</button>
+    <button onclick="clearForm()">Clear Form</button>
+
+    <div id="output"></div>
+</div>
+
+</body>
+</html>
